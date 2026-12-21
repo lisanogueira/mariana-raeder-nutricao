@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Mariana Raeder Nutrição</title>
-<meta name="claude:search" content="Site de nutricionista com receitas: apresentação com fotos de pratos, categorias em círculos, grade de receitas com busca e filtros, receita em destaque, sobre a nutricionista, etapas da consulta, galeria do Instagram e perguntas frequentes. Cada receita abre com foto, ingredientes e modo de preparo. Fundo branco, títulos com serifa clássica, rosa queimado e azul suave.">
+<meta name="claude:search" content="Site de nutricionista com receitas, pensado também para celular, com menu e botão fixo de agendar: apresentação com fotos de pratos, categorias em círculos, grade de receitas com busca e filtros, receita em destaque, sobre a nutricionista, etapas da consulta, galeria do Instagram e perguntas frequentes. Cada receita abre com foto, ingredientes e modo de preparo. Fundo branco, títulos com serifa clássica, rosa queimado e azul suave.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:opsz,wght@8..60,600;8..60,700&family=Source+Sans+3:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -45,8 +45,11 @@ nav .btn{min-height:44px;padding:0 22px;font-size:14.5px}
 <nav><div class="wrap">
   <a class="logo" href="#inicio"><b>Mariana Raeder</b><span>Nutricionista</span></a>
   <div class="links"><a href="#receitas">Receitas</a><a href="#sobre">Sobre</a><a href="#consulta">Consulta</a><a href="#duvidas">Dúvidas</a></div>
-  <a class="btn p" href="#contato">Agendar consulta</a>
-</div></nav>
+  <a class="btn p navcta" href="#contato">Agendar consulta</a>
+  <button class="mbtn" id="mbtn" type="button" aria-expanded="false" aria-controls="mmenu" aria-label="Abrir menu"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg></button>
+</div>
+<div class="mmenu" id="mmenu" hidden><a href="#receitas">Receitas</a><a href="#sobre">Sobre a Mari</a><a href="#consulta">Como funciona a consulta</a><a href="#duvidas">Dúvidas frequentes</a><a class="btn p" href="#contato">Agendar consulta</a></div>
+</nav>
 
 <style>
 .hero{padding-block:clamp(40px,6vw,88px) clamp(56px,7vw,100px)}
@@ -259,6 +262,7 @@ footer a{text-decoration:none}
   <div><h2>Vamos cuidar da sua alimentação?</h2><p>Mande uma mensagem para tirar dúvidas ou marcar sua primeira consulta, online ou presencial.</p></div>
   <div class="cl"><div>WhatsApp<span>adicionar número</span></div><div>Instagram<span>adicionar perfil</span></div><a href="https://br.pinterest.com/marianaraeder_m/receitas/">Pinterest<span>marianaraeder_m</span></a></div>
 </div></div></section>
+<div class="mbar" id="mbar" aria-hidden="true"><a class="btn" href="#receitas" tabindex="-1">Receitas</a><a class="btn p" href="#contato" tabindex="-1">Agendar consulta</a></div>
 <footer><div class="wrap"><b>Mariana Raeder</b><nav><a href="#receitas">Receitas</a><a href="#sobre">Sobre</a><a href="#consulta">Consulta</a><a href="#duvidas">Dúvidas</a></nav><span>Fotos: Unsplash · As receitas não substituem uma consulta individual.</span></div></footer>
 
 <style>
@@ -285,6 +289,68 @@ dialog::backdrop{background:rgba(20,26,40,.55);backdrop-filter:blur(3px)}
 </style>
 <dialog id="dlg" aria-labelledby="dt"><button class="x" id="fechar" aria-label="Fechar receita">×</button><div class="rp" id="dbody"></div></dialog>
 
+<style>
+.mbtn,.mbar,.mmenu{display:none}
+@media(max-width:640px){
+body{font-size:16px}
+.sec{padding-block:56px}
+.wrap{padding-inline:20px}
+nav .wrap{min-height:62px}
+.logo b{font-size:23px}.logo span{font-size:12px}
+.navcta{display:none}
+.mbtn{display:grid;place-items:center;width:46px;height:46px;margin-right:-8px;border:0;background:none;color:var(--ink);cursor:pointer;border-radius:8px}
+.mmenu:not([hidden]){display:grid;padding:6px 20px 20px;border-top:1px solid var(--line);background:#fff}
+.mmenu a:not(.btn){display:flex;align-items:center;min-height:52px;border-bottom:1px solid var(--line);text-decoration:none;font-weight:600;font-size:17px}
+.mmenu .btn{margin-top:16px}
+.hero{padding-block:16px 44px}
+.hero .wrap{gap:24px}
+.col{order:-1;margin-inline:-20px!important;max-width:none!important;width:auto!important}
+.col .a{aspect-ratio:5/4;border-radius:0}
+.hero h1{font-size:34px;margin-bottom:14px}
+.hero .cta{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:24px}
+.hero .cta .btn{padding:0 12px}
+.cats{padding-block:40px!important}
+.cats .wrap{gap:22px}
+.circ{display:flex;gap:16px;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:-20px;padding:4px 20px 8px;scrollbar-width:none}
+.circ::-webkit-scrollbar{display:none}
+.circ button{flex:0 0 84px;scroll-snap-align:start;font-size:13.5px}
+.circ img{max-width:84px}
+.rhead{margin-bottom:24px}
+.rhead .lead{font-size:16px}
+.grid{gap:28px 12px}
+.card .ph{border-radius:12px}
+.card small{margin-top:10px;font-size:13px}
+.card h3{font-size:18px}
+.card .m{font-size:13.5px}
+.more{margin-top:36px}.more .btn{width:100%}
+.feat img{border-radius:14px}
+.feat .btn,.cons .head .btn{width:100%}
+.facts{gap:22px}
+.sobre img{border-radius:14px;aspect-ratio:1;max-width:none}
+.pil{gap:16px}
+.cons .head{margin-bottom:28px}
+.steps{gap:10px}
+.steps>div{display:grid;grid-template-columns:40px 1fr;gap:0 12px;padding:18px;border-radius:14px}
+.steps b{grid-row:span 2;font-size:28px;margin:0}
+.steps h3{font-size:20px;margin-bottom:2px}
+.modes{flex-direction:column;align-items:flex-start;gap:12px;margin-top:24px}
+.igr{gap:6px}.igr img{border-radius:8px}
+summary{font-size:19px;padding:20px 0}
+.box{border-radius:20px;padding:32px 22px}
+.cl>*{padding:14px 16px}
+footer .wrap{flex-direction:column;align-items:flex-start;padding-bottom:110px}
+.mbar{display:grid;grid-template-columns:1fr 1.6fr;gap:10px;position:fixed;left:0;right:0;bottom:0;z-index:7;padding:12px 16px calc(12px + env(safe-area-inset-bottom,0px));background:rgba(255,255,255,.96);backdrop-filter:blur(12px);border-top:1px solid var(--line);transform:translateY(110%);transition:transform .25s}
+.mbar.on{transform:none}
+.mbar .btn{min-height:48px;padding:0 10px}
+dialog{max-width:100%;max-height:100%;width:100%;height:100%;border-radius:0;margin:0}
+.rp>img{aspect-ratio:16/11}
+.rp .in{padding:22px 20px 40px}
+.rp h3{font-size:30px}
+.rf{gap:18px;font-size:13.5px}
+.rp h4{font-size:21px;margin-top:24px}
+.x{position:fixed;top:12px;right:12px}
+}
+</style>
 <script>
 {
 const R=[
@@ -348,6 +414,15 @@ document.addEventListener('click',e=>{const b=e.target.closest('[data-open]');if
 $('fechar').addEventListener('click',()=>dlg.close());
 dlg.addEventListener('click',e=>{if(e.target===dlg)dlg.close()});
 dlg.addEventListener('close',()=>history.replaceState(null,'','#receitas'));
+
+const mb=$('mbtn'),mm=$('mmenu');
+mb.addEventListener('click',()=>{const o=mm.hidden;mm.hidden=!o;mb.setAttribute('aria-expanded',o);mb.setAttribute('aria-label',o?'Fechar menu':'Abrir menu')});
+mm.addEventListener('click',e=>{if(e.target.closest('a')){mm.hidden=true;mb.setAttribute('aria-expanded',false)}});
+const bar=$('mbar');
+const cta=document.querySelector('.hero .cta'),ct=$('contato');
+let barOn=null;
+const upd=()=>{const on=cta.getBoundingClientRect().bottom<0&&ct.getBoundingClientRect().top>innerHeight*.6;if(on===barOn)return;barOn=on;bar.classList.toggle('on',on);bar.setAttribute('aria-hidden',!on);bar.querySelectorAll('a').forEach(a=>a.tabIndex=on?0:-1)};
+addEventListener('scroll',upd,{passive:true});upd();
 drawC();draw();
 const h=location.hash.slice(1);if(R.some(r=>r.id===h))open(h);
 }
