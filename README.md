@@ -9,4 +9,4 @@ Fotos de receitas: [Unsplash](https://unsplash.com) (licença gratuita, inclusiv
 
 ## Pendências
 - WhatsApp, Instagram, CRN e endereço do consultório
-- Revisar as receitas de exemplo
+- Receitas: 33 receitas do PDF da Mari (fotos ilustrativas do Unsplash)
